@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: scott
+    database: HR
+    schema: SCOTT
+
+    tables:
+      - name: EMP
+      - name: DEPT
+
+      - name: EMP_INCREMENTAL_SRC
+        columns:
+          - name: EMPNO
+            tests:
+              - unique

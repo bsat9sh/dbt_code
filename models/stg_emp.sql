@@ -1,0 +1,15 @@
+{{ config(materialized='view') }}
+
+SELECT
+    EMPNO AS EMPLOYEE_ID,
+    TRIM(UPPER(ENAME)) AS EMPLOYEE_NAME,
+    JOB AS JOB_TITLE,
+    MGR AS MANAGER_ID,
+    HIREDATE AS HIRE_DATE,
+    SAL AS SALARY,
+    COALESCE(COMM, 0) AS COMMISSION,
+    DEPTNO AS DEPARTMENT_ID,
+    CREATED_AT,
+    UPDATED_AT
+
+FROM {{ source('scott', 'emp') }}
