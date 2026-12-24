@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: scott
+    database: HR
+    schema: SCOTT
+
+    tables:
+      - name: emp
+        description: Employee source data
+
+      - name: dept
+        description: Department source data

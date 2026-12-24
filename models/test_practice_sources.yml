@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: test_practice1
+    database:  DBT_TEST_PRACTICE
+    schema: TEST_SOURCE
+    tables:
+      - name: EMPLOYEES_SRC
+        columns: 
+        - name: emp_id
+          data_tests: 
+            - unique
+            
+      - name: DEPARTMENTS_SRC

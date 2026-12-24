@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: employees
+    columns:
+      - name: EMP_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: EMP_NAME
+        data_tests:
+          - not_null
+
+      - name: EMP_STATUS
+        data_tests:
+        - accepted_values:
+            arguments: 
+              values: ['ACTIVE','INACTIVE']
+
+      - name: DEPT_ID
+        data_tests:
+        - relationships:
+            arguments:
+              to: source('test_practice','DEPARTMENT_SRC')
+              field: DEPT_ID
+          
