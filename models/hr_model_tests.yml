@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_emp
+    description: Employee model with department information
+
+    columns:
+      - name: employee_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: department_id
+        data_tests:
+          - relationships:
+              to: ref('stg_dept')
+              field: department_id
+
+      - name: department_name
+        data_tests:
+          - not_null
+
+      - name: department_location
+        data_tests:
+          - not_null
+
+  - name: stg_dept
+    description: Department staging model
+
+    columns:
+      - name: department_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: department_name
+        data_tests:
+          - not_null
